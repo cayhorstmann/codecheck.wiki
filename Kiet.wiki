@@ -1,0 +1,196 @@
+==Weekly Reports==
+
+https://docs.google.com/document/d/1IHz3rE8HGxztLzbsSKSo0jnCcMGyeMITbQSn6cSvG7A/edit?usp=sharing
+
+## Week from Mar 24 to Apr 1
+* Worked on the final report
+* Changed back to compile with warnings
+* Implemented timeout to Apparmor 
+* I tried to do a performance test with infinite loops but the apache bench tool kept giving timeout errors even though I set its timeout value to a very large value exceeding 10 seconds. I even checked the servers while the tests were going on to make sure they were still responding and they were. I'm having a hard time finding a good stress test tool.
+
+## Week from Mar 17 to Mar 24
+* Created the report on Google Docs https://docs.google.com/document/d/1IHz3rE8HGxztLzbsSKSo0jnCcMGyeMITbQSn6cSvG7A/edit?usp=sharing
+* Implemented timeout to apparmor
+* Sample C program with docker: http://cs43.cs.sjsu.edu:8080/codecheck/files/1403251052526820364081502324
+* Sample C program with apparmor: http://cs44.cs.sjsu.edu:8080/codecheck/files/14032510506613627155307105550
+* Performance test result https://docs.google.com/document/d/1auG_TeKqU8RZA-ENRyazWGfR9L5-lBZzOfCJXPLoSxM/edit?usp=sharing
+
+## Week from Feb 19 to Feb 25
+* I started writing apparmor profile for codecheck. Even with the compiler separated from the codecheck script, there are still a lot of permissions that need to be allowed. So far I've discovered about 30 of them. The thing that makes this discovering process slow is that even when in complain mode, apparmor does not log all violations; just a few of them. And so it requires editing the profile small amount at a time instead of all in one. And one never knows when apparmor will stop complaining. 
+* Another problem I'm facing is that I don't know if I should allow generic access to system files such as /proc/*, /sys/*, or /usr/lib/* or should I restrict access to only the ones that are used. The former approach is more compatible when different kinds of programs are run but is less secured. And the latter approach is the complete opposite.
+
+## Week from Feb 05 to Feb 12
+* Got doSubstitution to work in C. And here is an example problem in codecheck  http://cs32.cs.sjsu.edu:8080/codecheck/files/14021201043863828756219160402
+* doCalls is almost complete. It is working now but not displaying properly yet because the first value that is supposed to be printed out does not get printed out. 
+* Fixed all bugs that Prof. Mildrew encountered when he uploaded sample assignments. He has uploaded 4 real assignments to his classes and everything has been going well.
+* Improved docker performance by adding a clean up script that runs every 30 mins to remove docker containers that somehow did not get deleted after a program finishes.
+* Added error logging to cs32 server to monitor failure rate. No failure has been detected so far.
+
+## Week from Jan 31 to Feb 04
+* Met with Prof. Mildrew on Monday to give him a demo of codecheck grading C. He said he has about 60 students in 2 sections. He can now assign assignments that deal with I/O. 
+* Working on writeTester and doSubstitution for C
+* Working on CS298 report. Can I use the Latex template?
+
+## Week from Jan 23 to Jan 30
+* Got i/o for C working
+* Read about apparmor
+* Talked to Dr. Tseng and Dr. Austin about CS298 committee and got their approvals
+
+## Week from Jan 15 to Jan 22
+* Wrote a proposal for CS 298. It can be found using this link: https://docs.google.com/document/d/1spaLV6Q-J1fs6TgC9shL3agQ59VJ9h9anCGmJNS1qQg/edit?usp=sharing
+* Got docker to work for grading C programs
+* I'm having trouble implementing reading input file for C (test.in). It is not reading the content from test.in
+
+
+## Week from Jan 08 to Jan 14
+* I have got the server to grade very basic C programs. Although I still need to work on doSubstitutions, doCalls, etc... I will do my best to get those working by end of this week.
+* And this is a link to a C problem on cs32 server. Please note that it is not running inside docker yet. http://cs32.cs.sjsu.edu:8080/codecheck/files/14011522365403277582458920453
+
+## Week from Dec 13 to Jan 07
+*Downloaded Fedora-based CS50 Appliance to install CS50 Sandbox (Altenative is to use EC2 Medium instance to install CS 50 Sandbox). 
+*Fixed error in the CS50 Appliance's XML file causing VirtualBox to unable to import it (Error was not addressed in the FAQs). I can now run CS50 Appliance in VirtualBox 
+*However, there were 2 nodejs-related dependency requirements that were not met during the installation of CS50 Sandbox because the tchoj.org server hosting nodejs is down.
+*I also asked question on stackoverflow server getting HTTP 500 errors when using dockers. 
+
+## Week from Dec 04 to Dec 12
+* Ran stress test using the Apache Bench (ab) tool on cs32 VM. The results are summarized in the following link https://docs.google.com/document/d/1aUgw4KACHvG9vq9rWqhAwTgTGQUQNf1Tkf5axEvapLM/edit. Basically when the total number of requests issued consecutively is >= 100 with concurrency level >= 3, the failure rate is about 2%. I'm not sure if I should continue implementing docker for c/c++ or try another approach such as hardening the OS. 
+* Read through the HTML guide to prepare for writing the report.
+
+## Week from Nov 28 to Dec 04
+* Installed Glassfish to cs32 VM
+* Updated Glassfish to use python3
+* Test URL for Java: http://cs32.cs.sjsu.edu:8080/codecheck/files/13120422485242953931043970724
+* Test URL for python3: http://cs32.cs.sjsu.edu:8080/codecheck/files/1312042309484235519689609236
+
+## Week from Nov 21 to Nov 27
+* Fixed cs32 firewall settings to allow network connection inside Docker
+* Tried stress testing using the Apache ab tool but I got a very weird error. It worked well for java but the server did not produce the report.html file for python during stress testing - even for a single request. To verify that my http post request was valid I used this tool http://www.requestmaker.com/ to create a post request using the same post data to run python and it worked - the server created a report.html for python. But again, using the Apache ab tool did not produce the report.html file only for python. 
+
+## Week from Nov 13 to Nov 20
+* Scheduled a meeting with Kevin on this Thursday Nov. 20 to talk about VM requirements and demo of Docker.
+* I have had a hectic week and so was not able to work on this project.
+
+## Week from Nov 06 to Nov 12
+* Python3 update --> done
+* docker integration --> done
+* Right now on the server the docker scripts are still kept in the submission folders for testing purpose. They will be removed soon.
+
+## Week from Oct 31 to Nov 05
+* I got codecheck to run Python (not inside Docker yet) and Java on my EC2 instance. Here are 2 links to test -- the 1st link is a Python problem and the 2nd one is a Java problem: 
+
+       http://ec2-54-226-146-248.compute-1.amazonaws.com:8080/codecheck/files/13110606498367219403050662031   
+       http://ec2-54-226-146-248.compute-1.amazonaws.com:8080/codecheck/files/13110606533074281508831201559
+
+* In the mean time I'm still working on making Python run inside Docker. I'm trying to make it work by this Thursday.
+
+## Week from Oct 24 to Oct 30
+* Fixed Python output 
+* Received confirmation from Kevin that ports 8080 and 4848 are open on Monday Oct 28. However, Docker has no internet access on that VM (probably due to SJSU restriction). So, to avoid further waiting, I created an EC2 instance running Ubuntu server 12.04 LTS 64 bit and used that to deploy and test the server. The address of the server is http://ec2-54-226-146-248.compute-1.amazonaws.com/. But right now Glassfish is complaining that the page uploadProblem.html is not found. I did not get this problem when deployed on my local machine.
+* I also received the Configuration Error "Secure Admin must be enabled to access the DAS remotely." when tried to login to 4848 from my desktop to see the server logs. I then followed multiple online "solutions" to the problem but it didn't work. I tried "asadmin --host www.ec2-54-226-146-248.compute-1.amazonaws.com/ --port 4848 enable-secure-admin" then I restarted glassfish but again it didn't work.
+* Pushed updated code to branch Kiet
+
+## Week from Oct 17 to Oct 23
+* Built the server on local machine for testing
+* Created a branch and moved all changes to that branch
+* Created and started working on CLanguage.java
+* Wrote 2 shell scripts to measure the performance penalty of running Docker. The first script ran 25 requests without Docker and the second ran 25 requests inside Docker. The first script completed in 22 seconds while the second script completed in 27 seconds. 
+
+## Week from Oct 10 to Oct 16
+* Modified writeTester method in PythonLanguage.java to return lowercase boolean values after comparing the actual and expected outputs. However, the report.html still shows that all three results are strung together.
+* Wrote a bash script to run multiple codecheck commands at once inside Docker to measure memory usage. When looking at the result of the "top" command while the script is running, it shows that each docker instance consumes less than 2 MB memory and the memory is automatically released when the command is finished. 
+* Also I got a new idea for using Docker with codecheck. We don't need to use Docker for every request that comes in. We can have 2 codecheck scripts one for Java and one for Python and C/C++. The one for Java simply runs as is without using Docker because it is already protected by the JVM. And the other one will make use of Docker for security. Doing so would help reduce server load. 
+ 
+## Week from Oct 04 to Oct 09
+* Read and understood the implementation of the writeTester method in Java. I've been able to make the writeTester method for Python produce the correct result. However, the result is currently not formatted correctly as the actual result, expected result, and comparison of the two results are all concatenated together instead of separated by line breaks.
+* Another problem I'm facing is how to return the output from the python interpreter back to the result when there is an error in the code.
+* Yet another issue I'm having with the writeTester method is that right now the file in /problem/student is copied to /tmp/codecheck while what we want is to have the file in /submission/ to be copied to that temporary directory for running. 
+* I've also started learning about Python scripting to implement Docker integration with codecheck
+
+## Week from Sep 25 to Oct 03
+* After pulling the latest version of codecheck (Language Interface). I got this error message when I ran codecheck:
+
+System Error:
+java.util.NoSuchElementException
+	at java.util.TreeMap$PrivateEntryIterator.nextEntry(Unknown Source)
+	at java.util.TreeMap$KeyIterator.next(Unknown Source)
+	at com.horstmann.codecheck.Main.run(Main.java:510)
+	at com.horstmann.codecheck.Main.main(Main.java:63)
+
+* It turns out that the problem was caused by my Java installation on my laptop because I tested the code on my desktop and it worked fine. So I had to completely removed and reinstalled Java to the latest version (7u40) to solve the problem.
+
+* Successfully implemented the "run" method in PythonLanguage.java class to grade Python assignments. However, there is one problem I have with the display of the result. The "Student's File" section is empty but the "Other Files" section comes up and displays the file(s) created the Substitution class. However, the assignments are still graded correctly.
+* I'm still trying to figure out how to implement the "writeTester" method and to fix the display problem mentioned above.
+
+## Week from Sep 19 to Sep 24
+* Read about AWS Load Balancer and Auto Scaling. AWS Load Balancer creates one more layer that receives web traffic and distributes the traffic among the load-balanced EC2 instances. Auto Scaling allows for the automatic addition/reduction of EC2 instances according to a user-defined instance health criteria. It requires a custom AMI created from an instance's snapshot so that it can automatically deploy more instances when the health criteria is met.
+* Read about how to enable instances to share storage. It seems that can be accomplished by installing a Network File System Server to the instances so that they can access shared data in a specific folder. Source: http://blog.ronaldmccollam.com/2012/07/configuring-nfs-on-ubuntu-in-amazon-ec2.html
+* Read codecheck code but still haven't figured out how to implement the run and writeTester methods of the PythonLanguage class. 
+
+## Week from Sep 12 to Sep 18
+* Installed Java 7, Ant, Glassfish 4, and successfully built codecheck (both server and checker) on the cs32 VM. Note: edit build.properties to specify where Glassfish home is to solve build error.
+* Read codecheck code and thought about the Language interface to make codecheck grade Python and C/C++ assignments
+* Successfully disabled network connectivity in Docker containers to safely run codecheck. 
+
+## Week from Sep 05 to Sep 11
+* Authored a codecheck problem at http://code-check.org/codecheck/files/13091001052587701325325588113
+* Successfully created a custom Docker image that has all software required (Oracle Java 7, Apache Ant, and codecheck itself) to run the checker.
+* Found a way to insert files from host to a Docker container for the purpose of inserting a codecheck problem from the host to the container that runs the checker. 
+* Found a way to copy files from a container to the host for the purpose of getting the checker report.html from a container back to host. There was one problem I ran into though. Since the container does not have a web browser (it doesn't need one), the commands to invoke the web browser from lines 131 and 175 of codecheck gave an error about "xdg-open". Therefore I had to comment out those lines for it to work. I also was not able to find the file produced by the checker (report.html) to copy back to host so I created a dummy file for testing.
+* Learned more about Docker's security. It turns out that Docker containers are isolated from the host and therefore running devastating commands to them such as "rm -r /bin" have no affect on the host. It also does not affect the image that the container was created from. The only consequence that would happen is the user that supplied the malicious code will not get the result back. All other requests would be fine because each request runs in a separate container. One way to think about it is that the host OS is like a car factory, the Docker images are like blueprints, and the containers are like the physical cars. A reckless driver can crash the car and the only person that would be affected by that is himself. It doesn't affect the blueprint nor the factory nor any other car. That seems to fit our needs.
+
+
+## Week from Aug 28 to Sep 04
+* Successfully downloaded, installed, and ran Docker in a 64 bit Ubuntu 12.04 VM. I also learned and practiced the Docker commands found at http://docs.docker.io/en/latest/commandline/cli/ and successfully created a custom Docker image.
+* Read about CS Circles security mechanisms and found that they use python3jail (https://github.com/cemc/python3jail) and safeexec (https://github.com/cemc/safeexec) to secure their system. I successfully installed and ran safeexec but I ran into an issue while trying to install python3jail. According to the installation instruction, I was supposed to find the Python-3.x.x source dir to run the commands "./configure --prefix=/path/to/python3jail" and then "make" and then "make install". However I was not able to locate that directory. I only found folder python3.2 in /usr/lib and looks like it's not the right directory. 
+* I still have not heard back from Kevin Ross about the VM I requested one week ago and I just sent him an email about its status. I will start work with Openstack as soon as I get the VM.
+
+
+## Week from Aug 5 to Aug 12
+* Finalized the proposal
+
+## Weeks from July 23 to Aug 5 ## 
+* Worked on Openstack network settings that enable/disable internet connectivity of instances 
+* Worked on proposal on Google Docs https://docs.google.com/document/d/1spaLV6Q-J1fs6TgC9shL3agQ59VJ9h9anCGmJNS1qQg/edit?usp=sharing
+
+## Week from July 16 to July 22 ## 
+* Experimented with different VM "flavors" of Openstack each configured with a different amount of RAM and vCPUs to find out the minimum amount needed for an instance run the Ubuntu cloud image. Found out that each instance can run with 1vCPU, 128 MB RAM, and takes about 2 GB disk space. 
+* Ran into networking issues with Openstack instances. Somehow the instances had no internet access even though they had before. After spending alot of time searching for answers and trying to edit multiple network configuration files, I still have not found out the cause. I read a post today where someone said he solved the problem by running the Devstack VM on a physical machine not Virtualbox. I will try that next.
+
+## Week from July 9 to July 15 ##
+* Met up with Minh on Sunday to help him clone and run codecheck locally on his laptop. 
+
+## Week from July 2nd to July 9th ##
+* This week I was recovering from my PRK surgery and so my vision was blurry therefore I could not use a computer for longer than 15 minutes and I have had to increase text size to very large. I don't think I can participate in the Google Hangout this time either because I don't have anything to report. Also today I just had a visit to the doctor's office to have my bandage contact lenses removed from my eyes and so my vision should be alot better in the coming days and I will make up for lost work as soon as I can. Thank you. 
+
+## Week from June 18 to July 1st ##
+* Searched the Internet and also referred to OpenStack documentation on how to facilitate communication between the server and the disposable VMs so that server can pass user code to disposable VM to run. According to http://docs.openstack.org/trunk/openstack-compute/admin/content/user-data.html, one can use the "user data" feature of Openstack to do so.
+* Also researched on how to automate the running of user code passed by the server to the disposable VMs. According to the same link above, one can use the "cloud-init" package for that purpose. 
+* And next step I will try to find out how to make the server check on the disposable VMs once every specified interval to see if it's still alive. And I will also implement the approaches found above to see the results.
+* Due to my PRK laser eye surgery on morning of Tuesday, July 2nd, I will not be able to join our Google Hangout later that day. I sent you an email about this a week ago.
+* For the last two weeks I did not have much time to work on the project because I had to work and also I had to spend quite some time at the doctor's office for my PRK preoperative exams. And also I have been told that I should avoid working on a computer for an extended of time for up to 2 weeks after my eye surgery to allow my eyes to heal. I'm sorry for not being able to make progress but I promise I will make up for lost time later. 
+
+## Week from June 11 to June 17 ##
+* Cloned codecheck and ran it locally
+* Learned more about Openstack components including: 
+1/ Object Store (codenamed "Swift")
+2/ Image (codenamed "Glance") 
+3/ Compute (codenamed "Nova")
+4/ Dashboard (codenamed "Horizon")
+5/ Identity (codenamed "Keystone") 
+* Created an Openstack VM and ran codecheck on it
+
+## Week from June 4 to June 10 ##
+* Researched on how to automate the process of managing VMs to implement disposable VMs for C and Python versions of codecheck (about 4 hrs)
+* Read through multiple documentations including the Amazon AWS Command Line Interface (AWS CLI) and Openstack/Devstack (which is an opensource IaaS cloud that can be installed and run on a laptop or even inside a VM on a cloud). Turns out that Devstack is free and it can create disposable VMs inside a VM while the AWS CLI requires creating new EC2 instances that costs extra money. (about 2 hrs)
+
+## Week from May 28 to June 3 ##
+* Worked on how to add/remove SSH keys to an EC2 instance (May 29, 1 hr)
+* Read about Jython and Amazon S3 vs. EBS (May 30, 1.5 hrs)
+* Searched the net about how to build an auto grader system in and for Python (May 31, 45 mins)
+* Continued learning Python 2.7 (May 30-31, 1.5 hrs each)
+
+## Week from May 21 to May 27 ##
+* Learned about Amazon S3 Restful API (PUT GET POST DELETE) (May 26, 1 hr)
+* Studied the code checking/authoring documentation (May 26, 30 mins)
+* Read through the Codecheck project (May 27, 1 hr)
+* Started learning Python 2.75 on http://docs.python.org/2/tutorial/ (May 27, 30 mins)
