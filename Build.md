@@ -6,14 +6,7 @@ sudo apt install openjdk-8-jdk mercurial ant empty-expect
 
 # Check out the Code #
 
-This repo happens to use Mercurial. Don't give up if you are a git user. There are only a few differences for everyday use.
-
-* It's `hg` instead of `git`. 
-* You don't use `-a` with `commit`. Just `hg commit -m "..."` 
-* You need to use `-u` with `hg pull`. Run `hg pull -u` to "pull and update".
-* There is no octocat.
-
-To get started, just run `hg clone https://bitbucket.org/cayhorstmann/codecheck`
+`git clone https://github.com/cayhorstmann/codecheck`
 
 # Build the Checker #
 
