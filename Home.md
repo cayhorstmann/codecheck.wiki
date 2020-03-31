@@ -4,7 +4,7 @@
 
 * [Build Instructions](Build)
 * [Codecheck authoring guide](http://horstmann.com/codecheck/authoring.html)
-* [Server](https://bitbucket.org/cayhorstmann/play-codecheck)
+* [Server](https://github.com/cayhorstmann/play-codecheck)
 
 ## Wiki features
 
